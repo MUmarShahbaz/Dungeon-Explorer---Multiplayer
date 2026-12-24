@@ -27,7 +27,7 @@ script/source = "extends Player
 @export var shield : Shield
 
 func _process(_delta: float) -> void:
-	ANM_Animation_Tree.set(\"parameters/conditions/attack\", Primary_Move_Buffer.buffer)
+	if self.is_node_ready() : ANM_Animation_Tree.set(\"parameters/conditions/attack\", Primary_Move_Buffer.buffer)
 
 func primary():
 	Primary_Move_Buffer.start()

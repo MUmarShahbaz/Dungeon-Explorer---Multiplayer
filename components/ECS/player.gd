@@ -60,6 +60,7 @@ func SP_Handler(delta):
 func SP_Effect(damage_multiplier : float = 1, attack_speed_multiplier : float = 1):
 	var damagers = get_children().filter(func (x): return x is Damager)
 	for damager : Damager in damagers: damager.multiplier = damage_multiplier
+	if not ANM_Animation_Tree or not ANM_Animation_Tree.is_node_ready(): return
 	ANM_Animation_Tree.set("parameters/attack_1/TimeScale/scale", attack_speed_multiplier)
 	ANM_Animation_Tree.set("parameters/attack_2/TimeScale/scale", attack_speed_multiplier)
 	ANM_Animation_Tree.set("parameters/attack_3/TimeScale/scale", attack_speed_multiplier)

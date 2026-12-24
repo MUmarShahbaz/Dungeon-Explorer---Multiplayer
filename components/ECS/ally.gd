@@ -48,7 +48,7 @@ func stand():
 
 func follow_player():
 	if not QuickScripts.player: return
-	var to_player := QuickScripts.player.global_position - global_position
+	var to_player : Vector2 = QuickScripts.player.global_position - global_position
 	if to_player.length() > 150: move_in_formation(to_player.normalized().x, true)
 	elif to_player.length() > 60: move_in_formation(to_player.normalized().x)
 	else: move(0)
@@ -81,6 +81,7 @@ func patrol():
 
 @export var path_checker : Vector2 = Vector2(200, 5)
 func prepare_block_check_ray():
+	if self is Player: return
 	block_check_ray.target_position = Vector2(path_checker.x, 0)
 	block_check_ray.global_position = collider.shape.get_rect().end
 	block_check_ray.global_position.y -= path_checker.y

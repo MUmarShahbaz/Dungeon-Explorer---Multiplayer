@@ -73,6 +73,7 @@ func _on_entity_stats_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	var home = load(\"res://ui/home.tscn\")
+	QuickScripts.selected = Dictionary()
 	await fade.fade_out()
 	get_tree().set_deferred(\"paused\", false)
 	get_tree().change_scene_to_packed(home)

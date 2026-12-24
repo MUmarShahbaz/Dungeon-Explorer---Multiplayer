@@ -11,7 +11,7 @@ enum character_type {Civillian, Melee, Projectile, Boss}
 @export var HitPoints : float = 100
 @export var Walk_Speed : float = 100
 @export var Run_Speed : float = 300
-@export var Jump_Force : float = 300
+@export var Jump_Force : float = 400
 @export var Attack_Range : float = 50
 
 func get_card_data() -> Dictionary:
@@ -145,12 +145,15 @@ func die():
 
 #region ANM
 func check_anim(animation : String) -> bool:
+	if not ANM_Animated_Sprite or not ANM_Animated_Sprite.is_node_ready(): return false
 	return ANM_Animated_Sprite.animation == animation
 
 func check_frame(animation : String, frame : int) -> bool:
+	if not ANM_Animated_Sprite or not ANM_Animated_Sprite.is_node_ready(): return false
 	return ANM_Animated_Sprite.animation == animation and ANM_Animated_Sprite.frame == frame
 
 func check_anim_end(animation : String) -> bool:
+	if not ANM_Animated_Sprite or not ANM_Animated_Sprite.is_node_ready(): return false
 	return ANM_Animated_Sprite.animation == animation and ANM_Animated_Sprite.frame == ANM_Animated_Sprite.sprite_frames.get_frame_count(animation) - 1
 
 func await_frame(animation: String, frame : int) -> void:
@@ -166,6 +169,7 @@ func await_anim_end(animation: String):
 	return
 
 func start_anim(animation : String, force : bool = false):
+	if not ANM_Animation_Tree or not ANM_Animation_Tree.is_node_ready(): return
 	if force: ANM_Animation_Tree.get("parameters/playback").start(animation)
 	else: ANM_Animation_Tree.get("parameters/playback").travel(animation)
 
