@@ -102,8 +102,6 @@ func prepare_bg_music():
 #endregion
 
 #region Entities
-var shadows : bool = false
-
 func move_entity(to : int, entity: Entity = player, run : bool = true, speed_boost : float = 1):
 	if entity is Player: entity.disable_controls = true
 	var dif = to - entity.global_position.x
@@ -165,6 +163,8 @@ func clamp_camera(left : float = -INF, right : float = INF, top : float = -INF, 
 #endregion
 
 #region Levels
+var shadows : bool = true
+
 func get_lvl(num: int) -> PackedScene:
 	return load("res://lvl/%d.tscn" % num)
 
